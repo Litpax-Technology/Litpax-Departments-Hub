@@ -3,8 +3,8 @@ let currentLang = 'en';
 let deferredPrompt = null;
 
 const LABELS = {
-  en: { sub: 'Select your department and fill the form', forms: 'forms', no_forms: 'No forms available' },
-  hi: { sub: 'Apna department chunein aur form bharein', forms: 'फॉर्म', no_forms: 'Koi form nahi mila' }
+  en: { sub: 'Select your department and fill the form', forms: 'forms', no_forms: 'No forms available', emp_sub: 'Your tasks, cash & advances — all in one place', emp_btn: 'Open Portal' },
+  hi: { sub: 'Apna department chunein aur form bharein', forms: 'फॉर्म', no_forms: 'Koi form nahi mila', emp_sub: 'Apne tasks, cash aur advance — sab ek jagah', emp_btn: 'Portal Kholein' }
 };
 
 if ('serviceWorker' in navigator) {
@@ -18,6 +18,8 @@ window.addEventListener('beforeinstallprompt', e => {
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
+  const empCard = document.getElementById('empPortalCard');
+  if (empCard && CONFIG.EMP_PORTAL_URL) empCard.href = CONFIG.EMP_PORTAL_URL;
   const installBtn = document.getElementById('installBtn');
   if (installBtn) {
     installBtn.addEventListener('click', async () => {
@@ -169,6 +171,8 @@ function toggleLang() {
   currentLang = currentLang === 'en' ? 'hi' : 'en';
   document.getElementById('langBtn').textContent = currentLang === 'en' ? 'हिंदी' : 'ENG';
   document.getElementById('pageSub').textContent = LABELS[currentLang].sub;
+  document.getElementById('empSub').textContent = LABELS[currentLang].emp_sub;
+  document.getElementById('empBtnTxt').textContent = LABELS[currentLang].emp_btn;
   renderGrid();
 }
 
