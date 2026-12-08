@@ -433,3 +433,64 @@ body { font-family: 'Inter', sans-serif; background: #fafafa; min-height: 100vh;
   from { transform: translateY(-100%); opacity: 0; }
   to   { transform: translateY(0);     opacity: 1; }
 }
+
+/* ── EMPLOYEE PORTAL CARD ── */
+.emp-card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 22px 24px; margin-bottom: 36px;
+  border-radius: 16px; text-decoration: none; color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(126,201,160,0.30) 0%, transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(255,255,255,0.06) 0%, transparent 40%),
+    linear-gradient(135deg, #1f3d33 0%, #152b24 100%);
+  box-shadow: 0 6px 24px rgba(31,61,51,0.22);
+  transition: transform 0.18s, box-shadow 0.18s;
+  animation: fadeUp 0.4s ease 0.05s both;
+}
+.emp-card::after {
+  content: ''; position: absolute; right: -40px; bottom: -60px;
+  width: 180px; height: 180px; border-radius: 50%;
+  border: 24px solid rgba(255,255,255,0.04); pointer-events: none;
+}
+.emp-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(31,61,51,0.32); }
+.emp-card:active { transform: scale(0.995); }
+
+.emp-left { display: flex; align-items: center; gap: 16px; min-width: 0; position: relative; z-index: 1; }
+.emp-icon {
+  width: 50px; height: 50px; border-radius: 13px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: #a8e6c4;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+}
+.emp-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #8fcfac; margin-bottom: 3px; }
+.emp-title { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 3px; }
+.emp-sub { font-size: 12px; color: rgba(255,255,255,0.62); }
+.emp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.emp-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,0.82);
+  padding: 3px 9px; border-radius: 20px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+}
+.emp-chip i { font-size: 12px; color: #8fcfac; }
+
+.emp-btn {
+  position: relative; z-index: 1; flex-shrink: 0;
+  display: flex; align-items: center; gap: 6px;
+  background: #fff; color: #1f3d33;
+  padding: 10px 16px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.emp-btn i { font-size: 14px; transition: transform 0.15s; }
+.emp-card:hover .emp-btn i { transform: translateX(3px); }
+
+@media (max-width: 1024px) {
+  .emp-card { flex-direction: column; align-items: stretch; gap: 16px; }
+  .emp-btn { justify-content: center; }
+}
+@media (max-width: 768px) {
+  .emp-card { padding: 18px; margin-bottom: 28px; }
+  .emp-title { font-size: 17px; }
+}
